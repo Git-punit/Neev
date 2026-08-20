@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink-900: #080b0f;
+  --color-ink-800: #0d1218;
+  --color-ink-700: #131a22;
+  --color-ink-600: #1a232d;
+  --color-ink-500: #26323f;
+  --color-slate-fg: #e8eef5;
+  --color-muted: #8fa1b2;
+  --color-faint: #62717f;
+  --color-gold: #e0b44c;
+  --color-gold-dim: #8a6f2b;
+  --color-good: #46b871;
+  --color-warn: #d9a13a;
+  --color-bad: #e5604f;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-ink-600);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1100px 520px at 15% -8%, rgba(224, 180, 76, 0.07), transparent 60%),
+    radial-gradient(900px 460px at 92% 4%, rgba(70, 184, 113, 0.05), transparent 62%),
+    var(--color-ink-900);
+  color: var(--color-slate-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(26, 35, 45, 0.55), rgba(13, 18, 24, 0.75));
+  border: 1px solid var(--color-ink-600);
+  border-radius: 14px;
+}
+
+.hairline {
+  border-top: 1px solid var(--color-ink-600);
+}
+
+@keyframes shimmer {
+  0% { background-position: -420px 0; }
+  100% { background-position: 420px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-ink-700) 0%,
+    var(--color-ink-600) 45%,
+    var(--color-ink-700) 90%
+  );
+  background-size: 420px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink-800); }
+::-webkit-scrollbar-thumb { background: var(--color-ink-500); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #33424f; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

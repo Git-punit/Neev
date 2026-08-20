@@ -1,0 +1,11 @@
+import { handle } from '@/lib/api';
+import { getEgoNetwork } from '@/lib/queries';
+
+export const dynamic = 'force-dynamic';
+
+export function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  return handle(async () => {
+    const { id } = await params;
+    return { network: await getEgoNetwork(id) };
+  });
+}

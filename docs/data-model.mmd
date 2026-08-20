@@ -1,0 +1,24 @@
+graph LR
+  P((Person)) -->|"DIRECTOR_OF<br/>from_year, role"| B((Builder))
+  B -->|"JV_WITH since"| B2((Builder))
+  B -->|"SUBSIDIARY_OF stake_pct"| B3((Builder))
+  B -->|"DEVELOPED<br/>role, share"| PR((Project))
+  PR -->|"LOCATED_IN"| L((Locality))
+  L -->|"IN_CITY"| C((City))
+  L -->|"ADJACENT_TO"| L2((Locality))
+  CON((Contractor)) -->|"WORKED_ON<br/>scope, year"| PR
+  LC((LitigationCase)) -->|"FILED_AGAINST"| B
+  LC -->|"CONCERNS"| PR
+  RA((RegulatoryAction)) -->|"ISSUED_TO"| B
+  RA -->|"RELATES_TO"| PR
+  PR -->|"OFFERS"| CF((Configuration))
+  CF -->|"PRICED_AT"| PO((PriceObservation))
+
+  classDef org fill:#1f2a36,stroke:#e0b44c,color:#e8eef5;
+  classDef geo fill:#1b2b24,stroke:#46b871,color:#e8eef5;
+  classDef risk fill:#2e1f1d,stroke:#e5604f,color:#e8eef5;
+  classDef money fill:#242033,stroke:#9b8ce0,color:#e8eef5;
+  class P,B,B2,B3,CON org;
+  class PR,L,L2,C geo;
+  class LC,RA risk;
+  class CF,PO money;
