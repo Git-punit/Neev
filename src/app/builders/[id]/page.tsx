@@ -10,7 +10,7 @@ import { CURRENT_QUARTER } from '@/lib/config';
 import { safe } from '@/lib/safe';
 import { DatabaseError } from '@/components/DatabaseError';
 import { GraphCanvas } from '@/components/GraphCanvas';
-import { TrustDial } from '@/components/TrustDial';
+import { TrustRating } from '@/components/TrustRating';
 import { Badge, Bar, EmptyState, Panel, SectionHeading, Stat } from '@/components/ui';
 import { psf, relationLabel, statusTone, titleCase } from '@/lib/format';
 
@@ -36,15 +36,15 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/builders" className="text-[12px] text-[var(--color-muted)]">
+          <Link href="/builders" className="text-[12px] text-[var(--color-ink-soft)]">
             ← All builders
           </Link>
-          <h1 className="mt-2 text-[28px] font-semibold tracking-tight">{builder.name}</h1>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--color-muted)]">
+          <h1 className="display mt-2 text-[34px] leading-tight">{builder.name}</h1>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--color-ink-soft)]">
             <span>Headquartered in {builder.hq_city}</span>
-            <span className="text-[var(--color-ink-500)]">·</span>
+            <span className="text-[var(--color-rule-strong)]">·</span>
             <span>Incorporated {builder.founded_year}</span>
-            <span className="text-[var(--color-ink-500)]">·</span>
+            <span className="text-[var(--color-rule-strong)]">·</span>
             <span className="font-mono text-[11px]">{builder.cin}</span>
           </p>
         </div>
@@ -55,12 +55,15 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
-        <Panel className="flex flex-col items-center px-5 py-6">
-          <TrustDial score={builder.trust_score} band={builder.band} />
-          <p className="mt-4 text-center text-[12px] leading-relaxed text-[var(--color-muted)]">
+        <Panel className="flex flex-col px-5 py-5">
+          <div className="eyebrow">Trust rating</div>
+          <div className="mt-3">
+            <TrustRating score={builder.trust_score} band={builder.band} />
+          </div>
+          <p className="hairline mt-5 pt-4 text-[12.5px] leading-[1.6] text-[var(--color-ink-soft)]">
             {worstDeduction
-              ? `Biggest drag: ${worstDeduction.label.toLowerCase()} (−${worstDeduction.points} points).`
-              : 'No deductions recorded against this builder.'}
+              ? `Biggest drag: ${worstDeduction.label.toLowerCase()}, costing ${worstDeduction.points} points.`
+              : 'Nothing in the graph counts against this builder.'}
           </p>
         </Panel>
 
@@ -71,7 +74,7 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
           />
           <div className="space-y-3.5 px-5 pb-5">
             {builder.deductions.length === 0 ? (
-              <p className="text-[13px] text-[var(--color-muted)]">
+              <p className="text-[13px] text-[var(--color-ink-soft)]">
                 Nothing in the graph counts against this builder: no stalled sites, no material
                 delays, no open litigation, no regulatory action, and no risky connections.
               </p>
@@ -80,19 +83,19 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
                 <div key={d.label}>
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="text-[13px] font-medium">{d.label}</span>
-                    <span className="numeric text-[13px] text-[var(--color-bad)]">
+                    <span className="numeric text-[13px] text-[var(--color-neg)]">
                       −{d.points}
                     </span>
                   </div>
                   <div className="mt-1.5">
                     <Bar value={(d.points / 60) * 100} tone="bad" />
                   </div>
-                  <p className="mt-1.5 text-[12px] text-[var(--color-muted)]">{d.detail}</p>
+                  <p className="mt-1.5 text-[12px] text-[var(--color-ink-soft)]">{d.detail}</p>
                 </div>
               ))
             )}
           </div>
-          <div className="grid grid-cols-2 divide-x divide-[var(--color-ink-600)] border-t border-[var(--color-ink-600)] sm:grid-cols-4">
+          <div className="grid grid-cols-2 divide-x divide-[var(--color-rule)] border-t border-[var(--color-rule)] sm:grid-cols-4">
             <Stat label="Projects" value={builder.total_projects} />
             <Stat label="Delivered" value={builder.delivered_count} tone="good" />
             <Stat
@@ -134,13 +137,13 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
             body="This builder shares no directors, joint ventures or holding structures with anyone else in the graph."
           />
         ) : (
-          <ul className="divide-y divide-[var(--color-ink-600)] border-t border-[var(--color-ink-600)]">
+          <ul className="divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)]">
             {lineage.data.map((hit) => (
               <li key={hit.id} className="px-5 py-4">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <Link
                     href={`/builders/${hit.id}`}
-                    className="text-[14px] font-medium hover:text-[var(--color-gold)]"
+                    className="text-[14px] font-medium hover:text-[var(--color-accent)] hover:underline underline-offset-4"
                   >
                     {hit.name}
                   </Link>
@@ -148,28 +151,28 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
                     {hit.hops} hop{hit.hops === 1 ? '' : 's'}
                   </Badge>
                   {hit.status === 'insolvent' ? <Badge tone="bad">insolvent</Badge> : null}
-                  <span className="ml-auto text-[12px] text-[var(--color-muted)]">
+                  <span className="ml-auto text-[12px] text-[var(--color-ink-soft)]">
                     {hit.project_count} projects
                     {hit.stalled_count > 0 ? (
-                      <span className="text-[var(--color-bad)]">
+                      <span className="text-[var(--color-neg)]">
                         {' '}
                         · {hit.stalled_count} stalled
                       </span>
                     ) : null}
                     {hit.open_cases > 0 ? (
-                      <span className="text-[var(--color-warn)]">
+                      <span className="text-[var(--color-caution)]">
                         {' '}
                         · {hit.open_cases} open cases
                       </span>
                     ) : null}
                   </span>
                 </div>
-                <p className="mt-2 font-mono text-[11px] leading-relaxed text-[var(--color-faint)]">
+                <p className="mt-2 font-mono text-[11px] leading-relaxed text-[var(--color-ink-faint)]">
                   {hit.path_names.map((name, i) => (
                     <span key={`${name}-${i}`}>
                       {name}
                       {i < hit.via.length ? (
-                        <span className="text-[var(--color-gold-dim)]">
+                        <span className="text-[var(--color-accent-soft)]">
                           {' '}
                           —{relationLabel(hit.via[i])}→{' '}
                         </span>
@@ -193,10 +196,10 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
         ) : projects.data.length === 0 ? (
           <EmptyState title="No projects recorded" body="This entity has never filed a project in the graph." />
         ) : (
-          <div className="overflow-x-auto border-t border-[var(--color-ink-600)]">
-            <table className="w-full min-w-[44rem] text-[13px]">
+          <div className="overflow-x-auto border-t border-[var(--color-rule)]">
+            <table className="ledger w-full min-w-[44rem] text-[13px]">
               <thead>
-                <tr className="text-left text-[11px] tracking-widest text-[var(--color-faint)] uppercase">
+                <tr className="text-left eyebrow">
                   <th className="px-5 py-3 font-medium">Project</th>
                   <th className="px-5 py-3 font-medium">Locality</th>
                   <th className="px-5 py-3 font-medium">Status</th>
@@ -204,34 +207,34 @@ export default async function BuilderPage({ params }: { params: Promise<{ id: st
                   <th className="numeric px-5 py-3 text-right font-medium">Price</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-ink-600)]">
+              <tbody className="divide-y divide-[var(--color-rule)]">
                 {projects.data.map((p) => (
-                  <tr key={p.id} className="transition-colors hover:bg-[rgba(255,255,255,0.025)]">
+                  <tr key={p.id} className="transition-colors hover:bg-[rgba(23,20,15,0.03)]">
                     <td className="px-5 py-3.5">
-                      <Link href={`/projects/${p.id}`} className="font-medium hover:text-[var(--color-gold)]">
+                      <Link href={`/projects/${p.id}`} className="font-medium hover:text-[var(--color-accent)] hover:underline underline-offset-4">
                         {p.name}
                       </Link>
-                      <div className="text-[11px] text-[var(--color-faint)]">
+                      <div className="text-[11px] text-[var(--color-ink-faint)]">
                         launched {p.launch_year} · {p.units} units
                       </div>
                     </td>
-                    <td className="px-5 py-3.5 text-[var(--color-muted)]">
-                      <Link href={`/localities/${p.locality_id}`} className="hover:text-[var(--color-gold)]">
+                    <td className="px-5 py-3.5 text-[var(--color-ink-soft)]">
+                      <Link href={`/localities/${p.locality_id}`} className="hover:text-[var(--color-accent)] hover:underline underline-offset-4">
                         {p.locality_name}
                       </Link>
-                      <div className="text-[11px] text-[var(--color-faint)]">{p.city_name}</div>
+                      <div className="text-[11px] text-[var(--color-ink-faint)]">{p.city_name}</div>
                     </td>
                     <td className="px-5 py-3.5">
                       <Badge tone={statusTone(p.status)}>{titleCase(p.status)}</Badge>
                     </td>
                     <td
                       className={`numeric px-5 py-3.5 text-right ${
-                        p.delay_months > 12 ? 'text-[var(--color-bad)]' : 'text-[var(--color-muted)]'
+                        p.delay_months > 12 ? 'text-[var(--color-neg)]' : 'text-[var(--color-ink-soft)]'
                       }`}
                     >
                       {p.delay_months > 0 ? `${p.delay_months} mo` : '—'}
                     </td>
-                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-muted)]">
+                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-ink-soft)]">
                       {p.latest_psf ? psf(p.latest_psf) : '—'}
                     </td>
                   </tr>

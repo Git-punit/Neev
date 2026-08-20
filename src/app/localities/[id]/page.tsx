@@ -24,17 +24,17 @@ export default async function LocalityPage({ params }: { params: Promise<{ id: s
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/localities" className="text-[12px] text-[var(--color-muted)]">
+        <Link href="/localities" className="text-[12px] text-[var(--color-ink-soft)]">
           ← All localities
         </Link>
-        <h1 className="mt-2 text-[28px] font-semibold tracking-tight">{l.name}</h1>
-        <p className="mt-1.5 text-[13px] text-[var(--color-muted)]">
+        <h1 className="display mt-2 text-[34px] leading-tight">{l.name}</h1>
+        <p className="mt-1.5 text-[13px] text-[var(--color-ink-soft)]">
           {l.micromarket} · {l.city_name}
         </p>
       </div>
 
       <Panel>
-        <div className="grid grid-cols-2 divide-x divide-y divide-[var(--color-ink-600)] sm:grid-cols-4 sm:divide-y-0">
+        <div className="grid grid-cols-2 divide-x divide-y divide-[var(--color-rule)] sm:grid-cols-4 sm:divide-y-0">
           <Stat label="Median rate" value={psf(l.median_psf)} tone="gold" hint={CURRENT_QUARTER} />
           <Stat label="Annual growth" value={pct(l.yoy_growth)} tone="good" />
           <Stat label="Projects" value={l.project_count} />
@@ -60,7 +60,7 @@ export default async function LocalityPage({ params }: { params: Promise<{ id: s
                 <Link
                   key={n.id}
                   href={`/localities/${n.id}`}
-                  className="rounded-lg border border-[var(--color-ink-600)] px-3 py-1.5 text-[12px] text-[var(--color-muted)] transition-colors hover:border-[var(--color-gold-dim)] hover:text-[var(--color-gold)]"
+                  className="border border-[var(--color-rule)] px-3 py-1.5 text-[12px] text-[var(--color-ink-soft)] transition-colors hover:border-[var(--color-accent-soft)] hover:text-[var(--color-accent)] hover:underline underline-offset-4"
                 >
                   {n.name}
                 </Link>
@@ -74,15 +74,15 @@ export default async function LocalityPage({ params }: { params: Promise<{ id: s
           {l.top_builders.length === 0 ? (
             <EmptyState title="No builders" body="Nobody has filed a project in this locality." />
           ) : (
-            <ul className="divide-y divide-[var(--color-ink-600)] border-t border-[var(--color-ink-600)]">
+            <ul className="divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)]">
               {l.top_builders.map((b) => (
                 <li key={b.id}>
                   <Link
                     href={`/builders/${b.id}`}
-                    className="flex items-center justify-between px-5 py-3 transition-colors hover:bg-[rgba(255,255,255,0.025)]"
+                    className="flex items-center justify-between px-5 py-3 transition-colors hover:bg-[rgba(23,20,15,0.03)]"
                   >
                     <span className="text-[13px]">{b.name}</span>
-                    <span className="numeric text-[12px] text-[var(--color-muted)]">
+                    <span className="numeric text-[12px] text-[var(--color-ink-soft)]">
                       {b.projects} project{b.projects === 1 ? '' : 's'}
                     </span>
                   </Link>
@@ -100,26 +100,26 @@ export default async function LocalityPage({ params }: { params: Promise<{ id: s
         ) : projects.data.length === 0 ? (
           <EmptyState title="No projects" body="Nothing has been filed here yet." />
         ) : (
-          <div className="overflow-x-auto border-t border-[var(--color-ink-600)]">
-            <table className="w-full min-w-[40rem] text-[13px]">
+          <div className="overflow-x-auto border-t border-[var(--color-rule)]">
+            <table className="ledger w-full min-w-[40rem] text-[13px]">
               <thead>
-                <tr className="text-left text-[11px] tracking-widest text-[var(--color-faint)] uppercase">
+                <tr className="text-left eyebrow">
                   <th className="px-5 py-3 font-medium">Project</th>
                   <th className="px-5 py-3 font-medium">Builder</th>
                   <th className="px-5 py-3 font-medium">Status</th>
                   <th className="numeric px-5 py-3 text-right font-medium">Rate</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-ink-600)]">
+              <tbody className="divide-y divide-[var(--color-rule)]">
                 {projects.data.map((p) => (
-                  <tr key={p.id} className="transition-colors hover:bg-[rgba(255,255,255,0.025)]">
+                  <tr key={p.id} className="transition-colors hover:bg-[rgba(23,20,15,0.03)]">
                     <td className="px-5 py-3.5">
-                      <Link href={`/projects/${p.id}`} className="font-medium hover:text-[var(--color-gold)]">
+                      <Link href={`/projects/${p.id}`} className="font-medium hover:text-[var(--color-accent)] hover:underline underline-offset-4">
                         {p.name}
                       </Link>
                     </td>
-                    <td className="px-5 py-3.5 text-[var(--color-muted)]">
-                      <Link href={`/builders/${p.builder_id}`} className="hover:text-[var(--color-gold)]">
+                    <td className="px-5 py-3.5 text-[var(--color-ink-soft)]">
+                      <Link href={`/builders/${p.builder_id}`} className="hover:text-[var(--color-accent)] hover:underline underline-offset-4">
                         {p.builder_name}
                       </Link>
                     </td>

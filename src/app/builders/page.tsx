@@ -23,8 +23,8 @@ export default async function BuildersPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-semibold tracking-tight">Builders</h1>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--color-muted)]">
+        <h1 className="display text-[32px] leading-tight">Builders</h1>
+        <p className="mt-3 max-w-[64ch] text-[14.5px] leading-[1.7] text-[var(--color-ink-soft)]">
           Every developer in the graph, with its delivery record. Open one to see its board, its
           joint ventures, and what those connections are hiding.
         </p>
@@ -64,10 +64,10 @@ export default async function BuildersPage({
             body={`Nothing in the graph develops in ${selected}. Try another city.`}
           />
         ) : (
-          <div className="overflow-x-auto border-t border-[var(--color-ink-600)]">
-            <table className="w-full min-w-[46rem] text-[13px]">
+          <div className="overflow-x-auto border-t border-[var(--color-rule)]">
+            <table className="ledger w-full min-w-[46rem] text-[13px]">
               <thead>
-                <tr className="text-left text-[11px] tracking-widest text-[var(--color-faint)] uppercase">
+                <tr className="text-left eyebrow">
                   <th className="px-5 py-3 font-medium">Builder</th>
                   <th className="px-5 py-3 font-medium">Base</th>
                   <th className="numeric px-5 py-3 text-right font-medium">Projects</th>
@@ -76,26 +76,26 @@ export default async function BuildersPage({
                   <th className="px-5 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-ink-600)]">
+              <tbody className="divide-y divide-[var(--color-rule)]">
                 {builders.data.map((b) => (
-                  <tr key={b.id} className="transition-colors hover:bg-[rgba(255,255,255,0.025)]">
+                  <tr key={b.id} className="transition-colors hover:bg-[rgba(23,20,15,0.03)]">
                     <td className="px-5 py-3.5">
-                      <Link href={`/builders/${b.id}`} className="font-medium hover:text-[var(--color-gold)]">
+                      <Link href={`/builders/${b.id}`} className="font-medium hover:text-[var(--color-accent)] hover:underline underline-offset-4">
                         {b.name}
                       </Link>
-                      <div className="text-[11px] text-[var(--color-faint)]">
+                      <div className="text-[11px] text-[var(--color-ink-faint)]">
                         since {b.founded_year}
                         {b.listed ? ' · listed' : ''}
                       </div>
                     </td>
-                    <td className="px-5 py-3.5 text-[var(--color-muted)]">{b.hq_city}</td>
+                    <td className="px-5 py-3.5 text-[var(--color-ink-soft)]">{b.hq_city}</td>
                     <td className="numeric px-5 py-3.5 text-right">{b.project_count}</td>
-                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-good)]">
+                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-pos)]">
                       {b.delivered_count}
                     </td>
                     <td
                       className={`numeric px-5 py-3.5 text-right ${
-                        b.stalled_count > 0 ? 'text-[var(--color-bad)]' : 'text-[var(--color-faint)]'
+                        b.stalled_count > 0 ? 'text-[var(--color-neg)]' : 'text-[var(--color-ink-faint)]'
                       }`}
                     >
                       {b.stalled_count}
@@ -126,10 +126,10 @@ function FilterChip({
   return (
     <Link
       href={href}
-      className={`rounded-full border px-3.5 py-1.5 text-[12px] transition-colors ${
+      className={`border px-3.5 py-1.5 text-[12px] transition-colors ${
         active
-          ? 'border-[var(--color-gold-dim)] bg-[rgba(224,180,76,0.12)] text-[var(--color-gold)]'
-          : 'border-[var(--color-ink-600)] text-[var(--color-muted)] hover:bg-[rgba(255,255,255,0.04)]'
+          ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
+          : 'border-[var(--color-rule-strong)] text-[var(--color-ink-soft)] hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]'
       }`}
     >
       {children}

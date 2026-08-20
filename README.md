@@ -392,6 +392,14 @@ trip, no client-side fetch waterfall. The API routes exist for the genuinely int
 (search-as-you-type, the estimator, the connection tracer) and give the whole model a documented
 HTTP surface.
 
+**Visual design.** The interface is set as a printed diligence report rather than a dashboard:
+paper ground, ink text, a serif face for anything editorial, hairline rules instead of cards, square
+corners, no gradients or drop shadows. Colour carries meaning and nothing else — oxblood for risk
+and emphasis, green for delivered, ochre for caution — so a red mark in a table always means the
+same thing. Design tokens live in `src/app/globals.css`; every custom rule sits in `@layer base` or
+`@layer components` so Tailwind utilities always win the cascade. The two charts (the trust rating
+scale and the corporate network) are hand-written SVG with no charting dependency.
+
 **Error handling.** Three states are distinguished and rendered differently, at every level:
 `not_configured` (env missing), `unreachable` (`ServiceUnavailable` / `SessionExpired`) and
 `unauthorized` (`Neo.ClientError.Security.*`). With the database down, every page still returns HTTP

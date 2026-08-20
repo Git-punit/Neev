@@ -69,10 +69,10 @@ export function SearchBox() {
 
   return (
     <div ref={boxRef} className="relative">
-      <div className="flex items-center gap-2 rounded-lg border border-[var(--color-ink-600)] bg-[var(--color-ink-800)] px-3 py-2 focus-within:border-[var(--color-gold-dim)]">
+      <div className="flex items-center gap-2 border border-[var(--color-rule)] bg-[var(--color-paper-raised)] px-3 py-2 focus-within:border-[var(--color-accent-soft)]">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <circle cx="11" cy="11" r="6.5" stroke="var(--color-faint)" strokeWidth="1.8" />
-          <path d="m16 16 4 4" stroke="var(--color-faint)" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="11" cy="11" r="6.5" stroke="var(--color-ink-faint)" strokeWidth="1.8" />
+          <path d="m16 16 4 4" stroke="var(--color-ink-faint)" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
         <input
           value={term}
@@ -101,12 +101,12 @@ export function SearchBox() {
           }}
           placeholder="Search builders, projects, localities"
           aria-label="Search"
-          className="w-full bg-transparent text-[13px] outline-none placeholder:text-[var(--color-faint)]"
+          className="w-full bg-transparent text-[13px] outline-none placeholder:text-[var(--color-ink-faint)]"
         />
       </div>
 
       {open && term.trim().length >= 2 ? (
-        <div className="panel absolute right-0 mt-2 w-[22rem] overflow-hidden p-1 shadow-2xl shadow-black/50">
+        <div className="panel absolute right-0 mt-2 w-[22rem] overflow-hidden p-1 shadow-none">
           {state === 'loading' && hits.length === 0 ? (
             <div className="space-y-2 p-3">
               <div className="skeleton h-4 w-3/5" />
@@ -114,11 +114,11 @@ export function SearchBox() {
               <div className="skeleton h-4 w-2/5" />
             </div>
           ) : state === 'error' ? (
-            <p className="p-4 text-[13px] text-[var(--color-bad)]">
-              Search is unavailable — the database may be unreachable.
+            <p className="p-4 text-[13px] text-[var(--color-neg)]">
+              Search is unavailable. The database may be unreachable.
             </p>
           ) : hits.length === 0 ? (
-            <p className="p-4 text-[13px] text-[var(--color-muted)]">
+            <p className="p-4 text-[13px] text-[var(--color-ink-soft)]">
               Nothing matches “{term.trim()}”.
             </p>
           ) : (
@@ -129,17 +129,17 @@ export function SearchBox() {
                     type="button"
                     onMouseEnter={() => setCursor(i)}
                     onClick={() => go(hit)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left ${
-                      i === cursor ? 'bg-[rgba(255,255,255,0.05)]' : ''
+                    className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left ${
+                      i === cursor ? 'bg-[rgba(23,20,15,0.05)]' : ''
                     }`}
                   >
                     <span className="min-w-0">
                       <span className="block truncate text-[13px]">{hit.name}</span>
-                      <span className="block truncate text-[11px] text-[var(--color-faint)]">
+                      <span className="block truncate text-[11px] text-[var(--color-ink-faint)]">
                         {hit.context}
                       </span>
                     </span>
-                    <span className="shrink-0 text-[10px] tracking-widest text-[var(--color-faint)] uppercase">
+                    <span className="shrink-0 text-[10px] tracking-widest text-[var(--color-ink-faint)] uppercase">
                       {KIND_LABEL[hit.kind]}
                     </span>
                   </button>

@@ -15,8 +15,8 @@ export default async function EstimatorPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-semibold tracking-tight">Price estimator</h1>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--color-muted)]">
+        <h1 className="display text-[32px] leading-tight">Price estimator</h1>
+        <p className="mt-3 max-w-[64ch] text-[14.5px] leading-[1.7] text-[var(--color-ink-soft)]">
           A locality median, adjusted for unit size, for the premium the builder actually commands
           over its neighbours, and for what its delivery record is worth as negotiating room. Every
           input is derived from the graph, and every adjustment is shown.

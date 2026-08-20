@@ -11,10 +11,10 @@ export default async function NetworkPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-semibold tracking-tight">Connection tracer</h1>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--color-muted)]">
+        <h1 className="display text-[32px] leading-tight">Connection tracer</h1>
+        <p className="mt-3 max-w-[64ch] text-[14.5px] leading-[1.7] text-[var(--color-ink-soft)]">
           Corporate structure in Indian real estate is deliberately layered. A developer that
-          collapses rarely disappears — the same people register a new company and keep selling.
+          collapses rarely disappears. The same people register a new company and keep selling.
           This finds the chain between any two of them.
         </p>
       </div>

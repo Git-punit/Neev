@@ -24,8 +24,8 @@ export default async function LocalitiesPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[26px] font-semibold tracking-tight">Localities</h1>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--color-muted)]">
+        <h1 className="display text-[32px] leading-tight">Localities</h1>
+        <p className="mt-3 max-w-[64ch] text-[14.5px] leading-[1.7] text-[var(--color-ink-soft)]">
           Micromarkets across eight Indian cities, with the current median asking rate and how much
           of the local supply has stopped moving.
         </p>
@@ -58,10 +58,10 @@ export default async function LocalitiesPage({
         ) : localities.data.length === 0 ? (
           <EmptyState title="No localities" body="Nothing recorded for this city yet." />
         ) : (
-          <div className="overflow-x-auto border-t border-[var(--color-ink-600)]">
-            <table className="w-full min-w-[42rem] text-[13px]">
+          <div className="overflow-x-auto border-t border-[var(--color-rule)]">
+            <table className="ledger w-full min-w-[42rem] text-[13px]">
               <thead>
-                <tr className="text-left text-[11px] tracking-widest text-[var(--color-faint)] uppercase">
+                <tr className="text-left eyebrow">
                   <th className="px-5 py-3 font-medium">Locality</th>
                   <th className="px-5 py-3 font-medium">Micromarket</th>
                   <th className="numeric px-5 py-3 text-right font-medium">Median rate</th>
@@ -70,24 +70,24 @@ export default async function LocalitiesPage({
                   <th className="numeric px-5 py-3 text-right font-medium">Stalled</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-ink-600)]">
+              <tbody className="divide-y divide-[var(--color-rule)]">
                 {localities.data.map((l) => (
-                  <tr key={l.id} className="transition-colors hover:bg-[rgba(255,255,255,0.025)]">
+                  <tr key={l.id} className="transition-colors hover:bg-[rgba(23,20,15,0.03)]">
                     <td className="px-5 py-3.5">
-                      <Link href={`/localities/${l.id}`} className="font-medium hover:text-[var(--color-gold)]">
+                      <Link href={`/localities/${l.id}`} className="font-medium hover:text-[var(--color-accent)] hover:underline underline-offset-4">
                         {l.name}
                       </Link>
-                      <div className="text-[11px] text-[var(--color-faint)]">{l.city_name}</div>
+                      <div className="text-[11px] text-[var(--color-ink-faint)]">{l.city_name}</div>
                     </td>
-                    <td className="px-5 py-3.5 text-[var(--color-muted)]">{l.micromarket}</td>
+                    <td className="px-5 py-3.5 text-[var(--color-ink-soft)]">{l.micromarket}</td>
                     <td className="numeric px-5 py-3.5 text-right">{psf(l.median_psf)}</td>
-                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-good)]">
+                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-pos)]">
                       {pct(l.yoy_growth)}
                     </td>
                     <td className="numeric px-5 py-3.5 text-right">{l.project_count}</td>
                     <td
                       className={`numeric px-5 py-3.5 text-right ${
-                        l.stalled_count > 0 ? 'text-[var(--color-bad)]' : 'text-[var(--color-faint)]'
+                        l.stalled_count > 0 ? 'text-[var(--color-neg)]' : 'text-[var(--color-ink-faint)]'
                       }`}
                     >
                       {l.stalled_count}
@@ -115,10 +115,10 @@ function Chip({
   return (
     <Link
       href={href}
-      className={`rounded-full border px-3.5 py-1.5 text-[12px] transition-colors ${
+      className={`border px-3.5 py-1.5 text-[12px] transition-colors ${
         active
-          ? 'border-[var(--color-gold-dim)] bg-[rgba(224,180,76,0.12)] text-[var(--color-gold)]'
-          : 'border-[var(--color-ink-600)] text-[var(--color-muted)] hover:bg-[rgba(255,255,255,0.04)]'
+          ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
+          : 'border-[var(--color-rule-strong)] text-[var(--color-ink-soft)] hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]'
       }`}
     >
       {children}

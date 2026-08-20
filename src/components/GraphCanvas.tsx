@@ -7,7 +7,7 @@ import type { GraphPayload } from '@/lib/types';
 type Positioned = { id: string; x: number; y: number };
 
 const WIDTH = 760;
-const HEIGHT = 420;
+const HEIGHT = 360;
 
 /**
  * A small force-directed layout, computed once from a fixed seed so the picture
@@ -100,7 +100,7 @@ export function GraphCanvas({
 
   if (payload.nodes.length === 0) {
     return (
-      <p className="px-5 py-10 text-center text-[13px] text-[var(--color-muted)]">
+      <p className="px-5 py-10 text-center text-[13px] text-[var(--color-ink-soft)]">
         This builder has no recorded directors, joint ventures or holding links.
       </p>
     );
@@ -112,7 +112,7 @@ export function GraphCanvas({
     <div className="relative">
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="h-auto w-full"
+        className="mx-auto block h-auto w-full max-w-[760px]"
         role="img"
         aria-label="Corporate relationship graph"
       >
@@ -128,7 +128,7 @@ export function GraphCanvas({
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke={active ? 'var(--color-gold)' : 'var(--color-ink-500)'}
+              stroke={active ? 'var(--color-accent)' : 'var(--color-rule-strong)'}
               strokeWidth={active ? 1.8 : 1}
               strokeDasharray={edge.type === 'DIRECTOR_OF' ? '4 4' : undefined}
             />
@@ -140,14 +140,18 @@ export function GraphCanvas({
           if (!pos) return null;
           const isFocus = node.id === focusId;
           const isPerson = node.label === 'Person';
-          const radius = isFocus ? 15 : isPerson ? 6 : 10;
-          const fill = isFocus
-            ? 'var(--color-gold)'
+          const radius = isFocus ? 13 : isPerson ? 5.5 : 9;
+
+          // The focused builder is a solid ink disc; risk is the only thing
+          // drawn in oxblood, so colour never means two things at once.
+          const stroke = isFocus
+            ? 'var(--color-ink)'
             : node.risk
-              ? 'var(--color-bad)'
+              ? 'var(--color-neg)'
               : isPerson
-                ? 'var(--color-ink-500)'
-                : 'var(--color-good)';
+                ? 'var(--color-rule-strong)'
+                : 'var(--color-ink-soft)';
+          const fillOpacity = isFocus ? 1 : isPerson ? 1 : node.risk ? 0.16 : 0.07;
 
           return (
             <g
@@ -163,18 +167,21 @@ export function GraphCanvas({
                 cx={pos.x}
                 cy={pos.y}
                 r={radius}
-                fill={fill}
-                fillOpacity={isPerson ? 0.9 : 0.22}
-                stroke={fill}
-                strokeWidth={1.6}
+                fill={stroke}
+                fillOpacity={fillOpacity}
+                stroke={stroke}
+                strokeWidth={isFocus ? 1.8 : 1.3}
               />
               {!isPerson || hover === node.id ? (
                 <text
                   x={pos.x}
-                  y={pos.y + radius + 13}
+                  y={pos.y + radius + 12}
                   textAnchor="middle"
-                  fontSize={isFocus ? 12 : 10.5}
-                  fill={isFocus ? 'var(--color-slate-fg)' : 'var(--color-muted)'}
+                  fontSize={isFocus ? 11.5 : 10.5}
+                  fill={isFocus ? 'var(--color-ink)' : 'var(--color-ink-soft)'}
+                  stroke="var(--color-paper-raised)"
+                  strokeWidth={3}
+                  paintOrder="stroke"
                 >
                   {truncate(node.name, isFocus ? 30 : 22)}
                 </text>
@@ -184,18 +191,22 @@ export function GraphCanvas({
         })}
       </svg>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 pb-4 text-[11px] text-[var(--color-faint)]">
-        <Legend colour="var(--color-gold)">This builder</Legend>
-        <Legend colour="var(--color-good)">Connected builder</Legend>
-        <Legend colour="var(--color-bad)">Stalled projects or insolvent</Legend>
-        <Legend colour="var(--color-ink-500)">Director</Legend>
-        <span>Dashed edge = shared directorship</span>
+      <div className="hairline mx-5 flex flex-wrap items-center gap-x-5 gap-y-2 py-3 text-[11px] text-[var(--color-ink-faint)]">
+        <Legend colour="var(--color-ink)">This builder</Legend>
+        <Legend colour="var(--color-ink-soft)" hollow>
+          Connected builder
+        </Legend>
+        <Legend colour="var(--color-neg)" hollow>
+          Stalled projects or insolvent
+        </Legend>
+        <Legend colour="var(--color-rule-strong)">Director</Legend>
+        <span>Dashed edge: shared directorship</span>
       </div>
 
       {hovered ? (
-        <div className="pointer-events-none absolute top-3 left-4 rounded-lg border border-[var(--color-ink-500)] bg-[var(--color-ink-800)] px-3 py-2 text-[12px]">
+        <div className="pointer-events-none absolute top-3 left-4 border border-[var(--color-ink)] bg-[var(--color-paper-raised)] px-3 py-2 text-[12px]">
           <div className="font-medium">{hovered.name}</div>
-          <div className="text-[var(--color-faint)]">
+          <div className="text-[var(--color-ink-faint)]">
             {hovered.label}
             {hovered.meta ? ` · ${hovered.meta}` : ''}
           </div>
@@ -205,12 +216,23 @@ export function GraphCanvas({
   );
 }
 
-function Legend({ colour, children }: { colour: string; children: string }) {
+function Legend({
+  colour,
+  hollow,
+  children,
+}: {
+  colour: string;
+  hollow?: boolean;
+  children: string;
+}) {
   return (
     <span className="inline-flex items-center gap-1.5">
       <span
-        className="inline-block h-2.5 w-2.5 rounded-full"
-        style={{ background: colour, opacity: 0.85 }}
+        className="inline-block h-2 w-2"
+        style={{
+          background: hollow ? 'transparent' : colour,
+          border: `1px solid ${colour}`,
+        }}
       />
       {children}
     </span>

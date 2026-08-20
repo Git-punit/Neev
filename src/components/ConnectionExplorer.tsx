@@ -59,7 +59,7 @@ export function ConnectionExplorer({ builders }: { builders: Option[] }) {
           <button
             type="submit"
             disabled={state === 'loading'}
-            className="rounded-lg bg-[var(--color-gold)] px-4 py-2.5 text-[13px] font-medium text-[#12100a] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="border-2 border-[var(--color-ink)] bg-[var(--color-ink)] px-4 py-2.5 text-[13px] font-medium text-[var(--color-paper)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] disabled:opacity-40"
           >
             {state === 'loading' ? 'Searching…' : 'Find the link'}
           </button>
@@ -73,15 +73,15 @@ export function ConnectionExplorer({ builders }: { builders: Option[] }) {
         </Panel>
       ) : state === 'error' ? (
         <Panel className="px-6 py-12 text-center">
-          <p className="text-[14px] font-medium text-[var(--color-bad)]">Could not trace that</p>
-          <p className="mx-auto mt-2 max-w-md text-[13px] text-[var(--color-muted)]">{error}</p>
+          <p className="text-[14px] font-medium text-[var(--color-neg)]">Could not trace that</p>
+          <p className="mx-auto mt-2 max-w-md text-[13px] text-[var(--color-ink-soft)]">{error}</p>
         </Panel>
       ) : state === 'done' && !path ? (
         <Panel className="px-6 py-12 text-center">
           <p className="text-[14px] font-medium">No connection within eight hops</p>
-          <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-[var(--color-muted)]">
+          <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-[var(--color-ink-soft)]">
             {nameOf(from)} and {nameOf(to)} share no directors, joint ventures or holding
-            companies — not even indirectly.
+            companies, not even indirectly.
           </p>
         </Panel>
       ) : state === 'done' && path ? (
@@ -95,29 +95,29 @@ export function ConnectionExplorer({ builders }: { builders: Option[] }) {
               <li key={`${node.id}-${i}`}>
                 <div className="flex items-center gap-3">
                   <span
-                    className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                    className={`h-2.5 w-2.5 shrink-0 ${
                       node.label === 'Person'
-                        ? 'bg-[var(--color-ink-500)]'
-                        : 'bg-[var(--color-gold)]'
+                        ? 'bg-[var(--color-rule-strong)]'
+                        : 'bg-[var(--color-accent)]'
                     }`}
                   />
                   {node.label === 'Builder' ? (
                     <Link
                       href={`/builders/${node.id}`}
-                      className="text-[14px] font-medium hover:text-[var(--color-gold)]"
+                      className="text-[14px] font-medium hover:text-[var(--color-accent)] hover:underline underline-offset-4"
                     >
                       {node.name}
                     </Link>
                   ) : (
                     <span className="text-[14px]">{node.name}</span>
                   )}
-                  <span className="text-[11px] tracking-widest text-[var(--color-faint)] uppercase">
+                  <span className="eyebrow">
                     {node.label}
                   </span>
                 </div>
                 {i < path.rels.length ? (
-                  <div className="ml-[4px] flex items-center gap-3 border-l border-dashed border-[var(--color-ink-500)] py-2 pl-[18px]">
-                    <span className="text-[12px] text-[var(--color-gold-dim)]">
+                  <div className="ml-[4px] flex items-center gap-3 border-l border-dashed border-[var(--color-rule-strong)] py-2 pl-[18px]">
+                    <span className="text-[12px] text-[var(--color-accent-soft)]">
                       {relationLabel(path.rels[i].type)}
                     </span>
                   </div>
@@ -129,9 +129,9 @@ export function ConnectionExplorer({ builders }: { builders: Option[] }) {
       ) : (
         <Panel className="px-6 py-14 text-center">
           <p className="text-[14px] font-medium">Nothing traced yet</p>
-          <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-[var(--color-muted)]">
+          <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-[var(--color-ink-soft)]">
             Pick two builders. In a relational schema this is a recursive query over three separate
-            join tables; here it is one <code className="text-[var(--color-muted)]">shortestPath</code>.
+            join tables. Here it is one <code className="text-[var(--color-ink-soft)]">shortestPath</code>.
           </p>
         </Panel>
       )}
@@ -152,13 +152,13 @@ function Picker({
 }) {
   return (
     <label className="min-w-[13rem] flex-1">
-      <span className="mb-1.5 block text-[11px] font-medium tracking-widest text-[var(--color-faint)] uppercase">
+      <span className="mb-1.5 block eyebrow">
         {label}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-[var(--color-ink-600)] bg-[var(--color-ink-800)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-gold-dim)]"
+        className="w-full border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-accent)]"
       >
         {options.map((o) => (
           <option key={o.id} value={o.id}>

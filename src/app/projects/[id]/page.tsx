@@ -32,12 +32,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href={`/builders/${p.builder_id}`} className="text-[12px] text-[var(--color-muted)]">
+          <Link href={`/builders/${p.builder_id}`} className="text-[12px] text-[var(--color-ink-soft)]">
             ← {p.builder_name}
           </Link>
-          <h1 className="mt-2 text-[28px] font-semibold tracking-tight">{p.name}</h1>
-          <p className="mt-1.5 text-[13px] text-[var(--color-muted)]">
-            <Link href={`/localities/${p.locality_id}`} className="hover:text-[var(--color-gold)]">
+          <h1 className="display mt-2 text-[34px] leading-tight">{p.name}</h1>
+          <p className="mt-1.5 text-[13px] text-[var(--color-ink-soft)]">
+            <Link href={`/localities/${p.locality_id}`} className="hover:text-[var(--color-accent)] hover:underline underline-offset-4">
               {p.locality_name}
             </Link>
             , {p.city_name} · {titleCase(p.segment)} segment · {p.units} units
@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       </div>
 
       <Panel>
-        <div className="grid grid-cols-2 divide-x divide-y divide-[var(--color-ink-600)] sm:grid-cols-4 sm:divide-y-0">
+        <div className="grid grid-cols-2 divide-x divide-y divide-[var(--color-rule)] sm:grid-cols-4 sm:divide-y-0">
           <Stat label="Launched" value={p.launch_year} />
           <Stat
             label="Promised"
@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           />
         </div>
         {p.rera_id ? (
-          <p className="hairline px-5 py-3 font-mono text-[11px] text-[var(--color-faint)]">
+          <p className="hairline px-5 py-3 font-mono text-[11px] text-[var(--color-ink-faint)]">
             {p.rera_id}
           </p>
         ) : null}
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             action={
               <Link
                 href={`/builders/${trust.data.id}`}
-                className="text-[13px] font-medium text-[var(--color-gold)]"
+                className="text-[13px] font-medium text-[var(--color-accent)]"
               >
                 Full profile →
               </Link>
@@ -97,18 +97,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           />
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 px-5 pb-5">
             <div>
-              <div className="text-[11px] tracking-widest text-[var(--color-faint)] uppercase">
+              <div className="eyebrow">
                 Trust score
               </div>
               <div className="numeric mt-1 text-[28px] font-semibold">
                 {trust.data.trust_score}
-                <span className="text-[15px] text-[var(--color-faint)]">/100</span>
+                <span className="text-[15px] text-[var(--color-ink-faint)]">/100</span>
               </div>
             </div>
             <Badge tone={trust.data.band === 'Strong' ? 'good' : trust.data.band === 'High risk' ? 'bad' : 'warn'}>
               {trust.data.band}
             </Badge>
-            <p className="max-w-xl flex-1 text-[13px] leading-relaxed text-[var(--color-muted)]">
+            <p className="max-w-xl flex-1 text-[13px] leading-relaxed text-[var(--color-ink-soft)]">
               {trust.data.deductions.length === 0
                 ? `${trust.data.name} has no stalled sites, material delays or open cases in the graph.`
                 : trust.data.deductions
@@ -123,25 +123,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {detail.ok && detail.data.configs.length > 0 ? (
         <Panel>
           <SectionHeading title="Configurations" subtitle={`Asking prices for ${CURRENT_QUARTER}.`} />
-          <div className="overflow-x-auto border-t border-[var(--color-ink-600)]">
-            <table className="w-full min-w-[32rem] text-[13px]">
+          <div className="overflow-x-auto border-t border-[var(--color-rule)]">
+            <table className="ledger w-full min-w-[32rem] text-[13px]">
               <thead>
-                <tr className="text-left text-[11px] tracking-widest text-[var(--color-faint)] uppercase">
+                <tr className="text-left eyebrow">
                   <th className="px-5 py-3 font-medium">Type</th>
                   <th className="numeric px-5 py-3 text-right font-medium">Carpet area</th>
                   <th className="numeric px-5 py-3 text-right font-medium">Rate</th>
                   <th className="numeric px-5 py-3 text-right font-medium">Indicative price</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-ink-600)]">
+              <tbody className="divide-y divide-[var(--color-rule)]">
                 {detail.data.configs.map((c) => (
                   <tr key={`${c.bhk}-${c.carpet_area_sqft}`}>
                     <td className="px-5 py-3.5 font-medium">{c.bhk} BHK</td>
-                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-muted)]">
+                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-ink-soft)]">
                       {c.carpet_area_sqft} sq ft
                     </td>
                     <td className="numeric px-5 py-3.5 text-right">{psf(c.psf)}</td>
-                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-gold)]">
+                    <td className="numeric px-5 py-3.5 text-right text-[var(--color-accent)]">
                       {rupees(c.psf * c.carpet_area_sqft)}
                     </td>
                   </tr>
@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       <Panel>
         <SectionHeading
           title="Execution contagion"
-          subtitle="Other sites run by the same contractors — and whether any of those have stopped. A contractor stretched across a stalled project is a leading indicator for this one."
+          subtitle="Other sites run by the same contractors, and whether any of those have stopped. A contractor stretched across a stalled project is a leading indicator for this one."
         />
         {!contagion.ok ? (
           <DatabaseError error={contagion.error} />
@@ -165,18 +165,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             body="None of the contractors on this site are working on a stalled or cancelled project elsewhere in the graph."
           />
         ) : (
-          <ul className="divide-y divide-[var(--color-ink-600)] border-t border-[var(--color-ink-600)]">
+          <ul className="divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)]">
             {contagion.data.map((c) => (
               <li key={`${c.contractor_id}-${c.project_id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3.5">
                 <span className="text-[13px] font-medium">{c.contractor_name}</span>
-                <span className="text-[12px] text-[var(--color-faint)]">also on</span>
+                <span className="text-[12px] text-[var(--color-ink-faint)]">also on</span>
                 <Link
                   href={`/projects/${c.project_id}`}
-                  className="text-[13px] hover:text-[var(--color-gold)]"
+                  className="text-[13px] hover:text-[var(--color-accent)] hover:underline underline-offset-4"
                 >
                   {c.project_name}
                 </Link>
-                <span className="text-[12px] text-[var(--color-muted)]">
+                <span className="text-[12px] text-[var(--color-ink-soft)]">
                   by {c.builder_name}, {c.locality_name}
                 </span>
                 <Badge tone="bad">{titleCase(c.project_status)}</Badge>
@@ -189,13 +189,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {detail.ok && (detail.data.cases.length > 0 || detail.data.actions.length > 0) ? (
         <Panel>
           <SectionHeading title="Disputes and regulatory action" subtitle="Filed against this project." />
-          <ul className="divide-y divide-[var(--color-ink-600)] border-t border-[var(--color-ink-600)]">
+          <ul className="divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)]">
             {detail.data.cases.map((c, i) => (
               <li key={`case-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3.5">
                 <Badge tone={c.status === 'open' ? 'bad' : 'neutral'}>{c.forum}</Badge>
                 <span className="text-[13px]">{titleCase(c.type)}</span>
-                <span className="text-[12px] text-[var(--color-faint)]">{c.year}</span>
-                <span className="numeric ml-auto text-[12px] text-[var(--color-muted)]">
+                <span className="text-[12px] text-[var(--color-ink-faint)]">{c.year}</span>
+                <span className="numeric ml-auto text-[12px] text-[var(--color-ink-soft)]">
                   ₹{c.claim_cr} Cr claimed · {c.status}
                 </span>
               </li>
@@ -204,8 +204,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               <li key={`action-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3.5">
                 <Badge tone="warn">{a.authority}</Badge>
                 <span className="text-[13px]">{titleCase(a.type)}</span>
-                <span className="text-[12px] text-[var(--color-faint)]">{a.year}</span>
-                <span className="numeric ml-auto text-[12px] text-[var(--color-muted)]">
+                <span className="text-[12px] text-[var(--color-ink-faint)]">{a.year}</span>
+                <span className="numeric ml-auto text-[12px] text-[var(--color-ink-soft)]">
                   ₹{a.amount_lakh} lakh
                 </span>
               </li>
@@ -221,10 +221,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             {detail.data.contractors.map((c) => (
               <span
                 key={c.id}
-                className="rounded-lg border border-[var(--color-ink-600)] px-3 py-1.5 text-[12px] text-[var(--color-muted)]"
+                className="border border-[var(--color-rule)] px-3 py-1.5 text-[12px] text-[var(--color-ink-soft)]"
               >
                 {c.name}
-                <span className="text-[var(--color-faint)]"> · {c.scope}</span>
+                <span className="text-[var(--color-ink-faint)]"> · {c.scope}</span>
               </span>
             ))}
           </div>

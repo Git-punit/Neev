@@ -1,48 +1,57 @@
 import Link from 'next/link';
 import { SearchBox } from './SearchBox';
+import { CURRENT_QUARTER } from '@/lib/config';
 
 const LINKS = [
   { href: '/builders', label: 'Builders' },
   { href: '/localities', label: 'Localities' },
   { href: '/estimator', label: 'Estimator' },
-  { href: '/network', label: 'Network' },
+  { href: '/network', label: 'Connections' },
 ];
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-ink-600)] bg-[rgba(8,11,15,0.86)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path d="M3 20h18" stroke="var(--color-gold)" strokeWidth="1.6" strokeLinecap="round" />
-            <path
-              d="M6 20V9.5L12 5l6 4.5V20"
-              stroke="var(--color-gold)"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-            <path d="M9.5 20v-5h5v5" stroke="var(--color-gold-dim)" strokeWidth="1.4" />
-          </svg>
-          <span className="text-[15px] font-semibold tracking-tight">
-            Neev
-            <span className="ml-1.5 text-[11px] font-normal text-[var(--color-faint)]">नींव</span>
+    <header>
+      {/* Masthead */}
+      <div className="mx-auto max-w-6xl px-5 pt-7 pb-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Link href="/" className="group">
+            <span className="display block text-[30px] leading-none tracking-[-0.02em]">
+              Neev
+              <span className="ml-2 align-[3px] text-[15px] text-[var(--color-ink-faint)]">
+                नींव
+              </span>
+            </span>
+            <span className="mt-1.5 block text-[11.5px] tracking-[0.08em] text-[var(--color-ink-soft)] uppercase">
+              Builder provenance &amp; price intelligence · India
+            </span>
+          </Link>
+
+          <div className="ml-auto w-full max-w-[19rem]">
+            <SearchBox />
+          </div>
+        </div>
+      </div>
+
+      {/* Sticky navigation strip */}
+      <div className="sticky top-0 z-40 border-y-2 border-[var(--color-ink)] bg-[var(--color-paper)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5">
+          <nav className="flex items-center">
+            {LINKS.map((link, i) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-4 py-2.5 text-[12.5px] tracking-[0.03em] transition-colors first:pl-0 hover:text-[var(--color-accent)] hover:underline underline-offset-4 ${
+                  i > 0 ? 'border-l border-[var(--color-rule)]' : ''
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <span className="hidden text-[11px] tracking-[0.08em] text-[var(--color-ink-faint)] uppercase sm:block">
+            Data as of {CURRENT_QUARTER}
           </span>
-        </Link>
-
-        <nav className="hidden items-center gap-1 sm:flex">
-          {LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-1.5 text-[13px] text-[var(--color-muted)] transition-colors hover:bg-[rgba(255,255,255,0.04)] hover:text-[var(--color-slate-fg)]"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="ml-auto w-full max-w-xs">
-          <SearchBox />
         </div>
       </div>
     </header>
