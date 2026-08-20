@@ -11,7 +11,9 @@
     "inspect": "tsx scripts/inspect.ts",
     "smoke": "tsx scripts/smoke.ts",
     "check:cypher": "tsx scripts/check-cypher.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "probe": "tsx scripts/probe.ts",
+    "verify": "npm run check:cypher && npm run inspect && npm run typecheck"
   },
   "dependencies": {
     "neo4j-driver": "^5.28.3",

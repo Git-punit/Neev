@@ -318,18 +318,40 @@ missing" panel rather than failing silently.
 
 ### 5.3 Verify
 
+Run these in order. The first two need no database.
+
 ```bash
-npm run check:cypher   # parses all 32 statements with Neo4j's own grammar — no database needed
-npm run inspect        # generates the dataset offline and asserts its invariants
-npm run smoke          # runs every query against the live instance and asserts the results
-npm run typecheck
-npm run build
+npm run verify         # check:cypher + inspect + typecheck — nothing to connect to
+npm run probe          # capability probe against your instance — run before seeding
+npm run seed
+npm run smoke          # every query against live data, with assertions
 ```
 
-`npm run smoke` is the real proof: it exercises every query the UI uses against live data and checks
-that the multi-hop traversals actually return multi-hop results, that `shortestPath` finds a chain,
-that the contagion query fires on a known-positive project, that the pricing pipeline produces a
-sane range, and that an injection-shaped search term is treated as a literal string.
+| Command | What it proves | Needs a database |
+|---|---|---|
+| `npm run check:cypher` | All 32 Cypher statements parse against Neo4j's own ANTLR grammar | no |
+| `npm run inspect` | The generated dataset actually contains the structures the queries look for — shared-director bridges into insolvent builders, contractors spanning stalled and live sites | no |
+| `npm run typecheck` / `npm run build` | Types and production build are clean | no |
+| `npm run probe` | Every Cypher feature the app depends on is supported by *your* instance | yes |
+| `npm run smoke` | Every query returns correct results against real data | yes |
+
+**`npm run probe` — run this first.** CognoDB speaks openCypher, but no two Cypher implementations
+support exactly the same surface. The probe creates a handful of throwaway nodes, tests each
+language feature this application relies on — variable-length patterns with a relationship-type
+disjunction, undirected traversal, `shortestPath`, path functions, `reduce`, list comprehensions,
+`count(DISTINCT CASE WHEN …)`, list-valued grouping keys, `UNION` with per-branch `LIMIT`, constraint
+DDL — then deletes them. Anything unsupported is reported as one line naming the feature and what it
+would break, instead of surfacing as a wall of failures halfway through a seed.
+
+Required features exit non-zero. Two are marked optional: `CREATE CONSTRAINT … IF NOT EXISTS` and
+`SHOW CONSTRAINTS`. If the server rejects the constraint DDL, `npm run seed` says so and carries on —
+every write uses `MERGE`, so the graph comes out identical, just slower to build and to query.
+
+**`npm run smoke` is the real proof.** It exercises every query the UI uses against live data and
+asserts that the multi-hop traversals actually return multi-hop results, that the returned path
+length matches its node count, that `shortestPath` finds a chain, that the contagion query fires on a
+known-positive project, that the pricing pipeline produces a sane range with a risk adjustment that
+only ever moves down, and that an injection-shaped search term is treated as a literal string.
 
 ---
 
@@ -357,7 +379,8 @@ src/
 scripts/
   reference-data.ts         real cities, localities, micromarkets, price levels
   generate.ts               deterministic dataset generator (fixed seed)
-  seed.ts                   batched UNWIND loader
+  seed.ts                   batched UNWIND loader, tolerant of unsupported DDL
+  probe.ts                  Cypher capability probe against a live instance
   smoke.ts                  live query suite
   check-cypher.ts           offline Cypher parser check
   inspect.ts                offline dataset summary + invariants

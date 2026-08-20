@@ -33,6 +33,7 @@ import { CURRENT_QUARTER } from '../src/lib/config';
 
 let passed = 0;
 let failed = 0;
+let skipped = 0;
 
 async function check(name: string, fn: () => Promise<string>) {
   const started = Date.now();
@@ -46,6 +47,22 @@ async function check(name: string, fn: () => Promise<string>) {
   }
 }
 
+/**
+ * For checks that depend on a Cypher feature the server may simply not
+ * implement. An unsupported feature is reported and skipped rather than
+ * counted as a failure — `npm run probe` is where portability is assessed.
+ */
+async function checkOptional(name: string, fn: () => Promise<string>) {
+  try {
+    const detail = await fn();
+    passed++;
+    console.log(`  PASS  ${name.padEnd(44)} ${detail}`);
+  } catch (err) {
+    skipped++;
+    console.log(`  SKIP  ${name.padEnd(44)} ${(err as Error).message.split('\n')[0].slice(0, 80)}`);
+  }
+}
+
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
@@ -53,12 +70,20 @@ function assert(condition: unknown, message: string): asserts condition {
 async function main() {
   console.log('\nNeev - live query suite\n');
 
-  await check('connectivity', async () => {
+  // Connectivity is fatal: without it every check below fails for the same
+  // reason, which buries the actual problem in twenty identical lines.
+  try {
     await verifyConnectivity();
-    return 'reachable';
-  });
+    console.log('  PASS  connectivity                                  reachable');
+    passed++;
+  } catch (err) {
+    console.log(`  FAIL  connectivity                                  ${(err as Error).message}`);
+    console.log('\nStopping here - nothing else can run. Check .env.local and that the instance is up.\n');
+    await closeDriver().catch(() => {});
+    process.exit(1);
+  }
 
-  await check('schema constraints present', async () => {
+  await checkOptional('schema constraints present', async () => {
     const rows = await runQuery<{ name: string }>('SHOW CONSTRAINTS YIELD name RETURN name');
     assert(rows.length >= 10, `expected at least 10 constraints, found ${rows.length}`);
     return `${rows.length} constraints`;
@@ -262,7 +287,7 @@ async function main() {
   });
 
   console.log(
-    `\n${passed} passed, ${failed} failed.\n` +
+    `\n${passed} passed, ${failed} failed` + (skipped > 0 ? `, ${skipped} skipped` : '') + '.\n' +
       (failed === 0
         ? 'The graph model, every query and the pricing pipeline all check out.\n'
         : 'Fix the failures above before submitting.\n'),

@@ -68,8 +68,35 @@ async function main() {
 
   console.log('Applying schema…');
   const schema = readFileSync(resolve(process.cwd(), 'cypher/schema.cypher'), 'utf8');
-  for (const statement of schema.split(';').map((s) => s.trim()).filter((s) => s && !s.startsWith('//'))) {
-    await run(driver, statement);
+  const statements = schema
+    .split(';')
+    .map((s) => s.trim())
+    .filter((s) => s && !s.startsWith('//'));
+
+  let applied = 0;
+  const rejected: string[] = [];
+
+  for (const statement of statements) {
+    try {
+      await run(driver, statement);
+      applied++;
+    } catch (err) {
+      // Constraint DDL is the least portable part of Cypher. A server that
+      // rejects it does not stop the load — every write below uses MERGE, so
+      // the resulting graph is identical, just slower to build and to query.
+      rejected.push(`${statement.split('\n')[0].slice(0, 72)} -> ${(err as Error).message.split('\n')[0]}`);
+    }
+  }
+
+  console.log(`  ${applied}/${statements.length} applied`);
+  if (rejected.length > 0) {
+    console.log('\n  The server rejected these schema statements:');
+    for (const line of rejected) console.log(`    ! ${line}`);
+    console.log(
+      '\n  Continuing without them. MERGE keeps the load correct, but without\n' +
+        '  indexes it will be slow on a free instance and multi-hop queries will\n' +
+        '  fall back to label scans. Run `npm run probe` for a full capability report.\n',
+    );
   }
 
   if (!keep) {
