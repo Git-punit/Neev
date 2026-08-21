@@ -8,12 +8,10 @@ The project is built with Next.js, TypeScript, Tailwind CSS and Neo4j through Co
 
 ## Demo and deployment
 
-- **Local demo:** [http://localhost:3000](http://localhost:3000)
-- **Neo4j Browser:** [http://localhost:7474](http://localhost:7474)
-- **Public demo:** _Add the deployed Vercel URL here after deployment._
+- **Public demo:** [neev-swart-two.vercel.app](https://neev-swart-two.vercel.app)
 - **Deploy on Vercel:** [vercel.com/new](https://vercel.com/new)
 
-The local links work when the project is running on your computer. Replace the public demo placeholder with the final Vercel URL so other people can open the application.
+The public demo is available to anyone with the link.
 
 ## What Neev does
 
@@ -86,7 +84,7 @@ npm run db:up
 The local database uses these credentials:
 
 ```text
-URL:      bolt://localhost:7687
+URL:      bolt://127.0.0.1:7687
 Username: neo4j
 Password: neev-local-dev
 Database: neo4j
@@ -104,9 +102,7 @@ This creates roughly 5,500 nodes and 7,200 relationships. The data generator use
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-Neo4j Browser is available at [http://localhost:7474](http://localhost:7474). Use the credentials above to inspect the graph directly.
+Open the app in your browser. Neo4j Browser is available on its mapped database port; use the credentials above to inspect the graph directly.
 
 To stop the database:
 
@@ -140,7 +136,7 @@ The smoke suite checks the same query paths used by the UI, including multi-hop 
 
 ## Deploying
 
-The application can run on Vercel, but the database must be hosted separately. The local `bolt://localhost:7687` connection is only for development.
+The application can run on Vercel, but the database must be hosted separately. The local Bolt connection is only for development.
 
 ### 1. Create a hosted Neo4j database
 
