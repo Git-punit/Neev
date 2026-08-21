@@ -19,12 +19,20 @@ export function getDriver(): Driver {
 
   const { uri, username, password } = getNeo4jConfig();
 
+  // On a serverless host every warm instance holds its own pool, so the pool
+  // has to stay small: the free CognoDB tier allows 200 connections in total.
+  // Override with NEO4J_MAX_POOL when running somewhere long-lived.
+  const maxConnectionPoolSize = Number(process.env.NEO4J_MAX_POOL ?? 5);
+
   const driver = neo4j.driver(uri, neo4j.auth.basic(username, password), {
     // Fail fast so an unreachable database surfaces as an error state in the UI
     // rather than a request that hangs until the platform timeout.
     connectionAcquisitionTimeout: 10_000,
     connectionTimeout: 10_000,
-    maxConnectionPoolSize: 20,
+    maxConnectionPoolSize: Number.isFinite(maxConnectionPoolSize) && maxConnectionPoolSize > 0
+      ? maxConnectionPoolSize
+      : 5,
+    maxConnectionLifetime: 5 * 60_000,
     maxTransactionRetryTime: 8_000,
     disableLosslessIntegers: true,
     userAgent: 'neev/1.0',
