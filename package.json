@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "db:up": "docker compose up -d neo4j",
+    "db:down": "docker compose down",
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
     "inspect": "tsx scripts/inspect.ts",

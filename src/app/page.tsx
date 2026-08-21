@@ -16,25 +16,24 @@ export default async function HomePage() {
     <div className="space-y-10">
       {/* Lede */}
       <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
-        <div>
-          <p className="eyebrow">A field guide to who is building your flat</p>
-          <h1 className="display mt-3 max-w-[19ch] text-[40px] leading-[1.08] sm:text-[50px]">
-            The company dies. The directors don’t.
+        <div className="text-center">
+          <p className="eyebrow">Build confidence from the ground up</p>
+          <h1 className="display mx-auto mt-3 max-w-[19ch] text-[40px] leading-[1.08] sm:text-[50px]">
+            Know the people behind the place.
           </h1>
-          <div className="mt-5 max-w-[62ch] space-y-3.5 text-[15px] leading-[1.72] text-[var(--color-ink-soft)]">
+          <div className="mx-auto mt-5 max-w-[62ch] space-y-3.5 text-[15px] leading-[1.72] text-[var(--color-ink-soft)]">
             <p>
-              When an Indian developer collapses, what fails is a legal entity. The people behind it
-              register a new one, buy new land, and start selling again. RERA made project
-              registration mandatory. It did not make corporate structure visible.
+              A home is more than an address. It is a long-term relationship with the people,
+              partners and decisions behind the build.
             </p>
             <p>
-              Neev maps developers, the people on their boards, their joint ventures, the
-              contractors on their sites and the tribunals they end up in. Then it prices a flat
-              against that record instead of the brochure.
+              Neev brings that bigger picture into focus: developers, board members, joint ventures,
+              contractors and project history. Then it prices a flat against the evidence, not just
+              the brochure.
             </p>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Link
               href="/estimator"
               className="border-2 border-[var(--color-ink)] bg-[var(--color-ink)] px-5 py-2.5 text-[13px] font-medium text-[var(--color-paper)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]"
@@ -53,11 +52,12 @@ export default async function HomePage() {
         {/* Worked example, set as a sidebar note */}
         <aside className="border-l-2 border-[var(--color-accent)] pl-4 lg:pl-5">
           <p className="eyebrow" style={{ color: 'var(--color-accent)' }}>
-            The shape of the problem
+            A clearer way to choose
           </p>
           <p className="mt-2.5 text-[12.5px] leading-[1.7] text-[var(--color-ink-soft)]">
-            A buyer comparing two under-construction projects sees two clean websites. The signal
-            that separates them is not a property attribute. It is a path:
+            Two projects can look similar on paper. The useful difference often appears in the
+            relationships around them: who is connected, what they have delivered and how the
+            wider record reads.
           </p>
           <p className="mt-3 font-mono text-[11px] leading-[1.8] text-[var(--color-ink)]">
             Builder A
@@ -71,7 +71,7 @@ export default async function HomePage() {
             Builder B <span className="text-[var(--color-neg)]">(insolvent)</span>
           </p>
           <p className="mt-3 text-[12.5px] leading-[1.7] text-[var(--color-ink-soft)]">
-            Two hops. Invisible in a listings table.
+            Follow the path. Make the decision with more context.
           </p>
         </aside>
       </section>

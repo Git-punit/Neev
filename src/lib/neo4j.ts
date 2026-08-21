@@ -85,13 +85,22 @@ export async function runQuery<T = Record<string, unknown>>(
       ? session.executeWrite.bind(session)
       : session.executeRead.bind(session);
 
-    const records = await executor((tx) => tx.run(cypher, params));
+    const records = await executor((tx) => tx.run(cypher, toDriverParams(params)));
     return records.records.map((record) => toPlain(record.toObject()) as T);
   } catch (err) {
     throw toAppError(err);
   } finally {
     await session?.close();
   }
+}
+
+function toDriverParams(params: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(params).map(([key, value]) => [
+      key,
+      typeof value === 'number' && Number.isSafeInteger(value) ? neo4j.int(value) : value,
+    ]),
+  );
 }
 
 /** Convenience wrapper for queries that return at most one row. */
